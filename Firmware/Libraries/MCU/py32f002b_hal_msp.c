@@ -53,11 +53,11 @@ void HAL_MspInit(void)
   */
 void HAL_ADC_MspInit(ADC_HandleTypeDef *hadc)
 {
-	__HAL_RCC_ADC_CLK_ENABLE();  /* 使能ADC时钟 */
+	GPIO_InitTypeDef GPIO_InitStruct = {0};
 	
-  GPIO_InitTypeDef GPIO_InitStruct = {0};
-  __HAL_RCC_GPIOB_CLK_ENABLE();             
-
+	__HAL_RCC_ADC_CLK_ENABLE();  /* 使能ADC时钟 */
+	__HAL_RCC_GPIOB_CLK_ENABLE(); 
+	
   GPIO_InitStruct.Pin = GPIO_PIN_1;
   GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
@@ -65,27 +65,38 @@ void HAL_ADC_MspInit(ADC_HandleTypeDef *hadc)
 }
 
 /**
+  * @brief DEInitialize ADC MSP
+  */
+void HAL_ADC_MspDeInit(ADC_HandleTypeDef *hadc)
+{
+	__HAL_RCC_ADC_CLK_DISABLE();      
+}
+
+/**
   * @brief Initialize TIM MSP
   */
-void HAL_TIM_PWM_MspInit(TIM_HandleTypeDef *htim)
+void HAL_TIM_Base_MspInit(TIM_HandleTypeDef *htim)
 {
   GPIO_InitTypeDef   GPIO_InitStruct = {0};
-
-  /* Enable TIM1 Clock */
+	
   __HAL_RCC_TIM1_CLK_ENABLE();                              
-  /* Enable GPIOA Clock */
   __HAL_RCC_GPIOA_CLK_ENABLE();                                     
-  /* Mode AF-PP */
+
   GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;                   
-  /* PULLUP */
   GPIO_InitStruct.Pull = GPIO_PULLUP;                       
-  /* SPEED HIGH */
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
   
-  /* GPIO PA5 Initialize*/
   GPIO_InitStruct.Pin = GPIO_PIN_5;
   GPIO_InitStruct.Alternate = GPIO_AF2_TIM1;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+}
+
+/**
+  * @brief DEInitialize TIM MSP
+  */
+void HAL_TIM_Base_MspDeInit(TIM_HandleTypeDef *htim)
+{
+  __HAL_RCC_TIM1_CLK_DISABLE();                                      
 }
 
 /**
@@ -94,12 +105,10 @@ void HAL_TIM_PWM_MspInit(TIM_HandleTypeDef *htim)
 void HAL_SPI_MspInit(SPI_HandleTypeDef *hspi)
 {
 	/*
-    PB2   ------> SCK
     PA7   ------> MOSI
   */
 	// 使能GPIOA和GPIOB时钟
   __HAL_RCC_GPIOA_CLK_ENABLE();
-  //__HAL_RCC_GPIOB_CLK_ENABLE();
   
   // 配置MOSI引脚 (PA0)
   GPIO_InitTypeDef GPIO_InitStruct = {0};
@@ -110,11 +119,15 @@ void HAL_SPI_MspInit(SPI_HandleTypeDef *hspi)
   GPIO_InitStruct.Alternate = GPIO_AF0_SPI1; // SPI1的复用功能
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
   
-  // 配置CLK引脚 (PB0 SCK)
-  //GPIO_InitStruct.Pin = GPIO_PIN_0;
-  //HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-  
   // 使能SPI1时钟
   __HAL_RCC_SPI1_CLK_ENABLE();
+}
+
+/**
+  * @brief DEInitialize MSP for SPI.
+  */
+void HAL_SPI_MspDeInit(SPI_HandleTypeDef *hspi)
+{
+  __HAL_RCC_SPI1_CLK_DISABLE();
 }
 

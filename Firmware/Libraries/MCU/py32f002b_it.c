@@ -29,7 +29,7 @@
   */
 
 /* Includes ------------------------------------------------------------------*/
-#include "py32f0xx_hal.h"        /* PY32F0ϵ��HAL��ͷ�ļ� */
+#include "py32f0xx_hal.h"        /* PY32F0ϵ��HAL��ͷ�ļ� */
 #include "py32f002b_it.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -80,7 +80,7 @@ void PendSV_Handler(void)
   */
 void SysTick_Handler(void)
 {
-	  HAL_IncTick();
+	HAL_IncTick();
 }
 
 /******************************************************************************/
@@ -89,4 +89,24 @@ void SysTick_Handler(void)
 /* For the available peripheral interrupt handler names,                      */
 /* please refer to the startup file.                                          */
 /******************************************************************************/
+
+/**
+  * @brief  EXTI0_1中断处理函数
+  * @note   按键使用事件唤醒而非中断，此函数保留为空
+  * @retval 无
+  */
+void EXTI0_1_IRQHandler(void)
+{
+}
+
+/**
+  * @brief  EXTI4_15中断处理函数
+  * @note   按键使用事件唤醒而非中断，此函数保留为空
+  *         PY32F002B的EXTI4~15共用一个中断向量
+  * @retval 无
+  */
+void EXTI4_15_IRQHandler(void)
+{
+}
+
 /************************ (C) COPYRIGHT Puya *****END OF FILE******************/

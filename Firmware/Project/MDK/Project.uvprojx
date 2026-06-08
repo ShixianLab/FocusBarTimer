@@ -339,9 +339,9 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls></MiscControls>
-              <Define>PY32F002Bx5,USE_FULL_LL_DRIVER</Define>
+              <Define>PY32F002Bx5,USE_FULL_HAL_DRIVER</Define>
               <Undefine></Undefine>
-              <IncludePath>..\..\APP;..\..\BSP;..\..\Module;..\..\Libraries\MCU;..\..\Libraries\PY32F002B_HAL_Driver\Inc;..\..\Libraries\CMSIS\Include;..\..\Libraries\CMSIS\Device\PY32F0xx\Include</IncludePath>
+              <IncludePath>..\..\APP;..\..\Modules;..\..\Libraries\MCU;..\..\Libraries\PY32F002B_HAL_Driver\Inc;..\..\Libraries\CMSIS\Include;..\..\Libraries\CMSIS\Device\PY32F0xx\Include</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -390,6 +390,21 @@
               <FileType>1</FileType>
               <FilePath>..\..\APP\main.c</FilePath>
             </File>
+            <File>
+              <FileName>app_state.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\APP\app_state.c</FilePath>
+            </File>
+            <File>
+              <FileName>mode_handler.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\APP\mode_handler.c</FilePath>
+            </File>
+            <File>
+              <FileName>modes.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\APP\modes.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -398,47 +413,27 @@
             <File>
               <FileName>battery.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\Module\battery.c</FilePath>
-            </File>
-            <File>
-              <FileName>led.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Module\led.c</FilePath>
-            </File>
-            <File>
-              <FileName>piezo.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Module\piezo.c</FilePath>
-            </File>
-            <File>
-              <FileName>timer.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Module\timer.c</FilePath>
+              <FilePath>..\..\Modules\battery.c</FilePath>
             </File>
             <File>
               <FileName>button.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\Module\button.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>BSP</GroupName>
-          <Files>
-            <File>
-              <FileName>bsp_adc.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\BSP\bsp_adc.c</FilePath>
+              <FilePath>..\..\Modules\button.c</FilePath>
             </File>
             <File>
-              <FileName>bsp_spi.c</FileName>
+              <FileName>led.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\BSP\bsp_spi.c</FilePath>
+              <FilePath>..\..\Modules\led.c</FilePath>
             </File>
             <File>
-              <FileName>bsp_tim.c</FileName>
+              <FileName>piezo.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\BSP\bsp_tim.c</FilePath>
+              <FilePath>..\..\Modules\piezo.c</FilePath>
+            </File>
+            <File>
+              <FileName>timer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Modules\timer.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -514,6 +509,11 @@
               <FileName>py32f002b_hal_tim_ex.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\Libraries\PY32F002B_HAL_Driver\Src\py32f002b_hal_tim_ex.c</FilePath>
+            </File>
+            <File>
+              <FileName>py32f002b_hal_pwr.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Libraries\PY32F002B_HAL_Driver\Src\py32f002b_hal_pwr.c</FilePath>
             </File>
           </Files>
         </Group>
